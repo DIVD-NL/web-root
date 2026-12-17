@@ -60,10 +60,6 @@ RewriteCond %{REQUEST_URI} ^/aftermath-divd-nl.*[^/]$ [NC]
 RewriteCond %{REQUEST_FILENAME} -d
 RewriteRule ^aftermath-divd-nl/(.*) /$1/ [L,r=301]
 
-# redirect divd.club to www
-RewriteCond %{HTTP_HOST} ^divd\.club [NC]
-RewriteRule (.*) https://www.divd.club/$1 [r=301,L]
-
 # beta.divd.nl
 
 # Serve beta.divd.nl from beta
