@@ -47,6 +47,19 @@ RewriteRule ^csirt-divd-nl/(.*) /$1/ [L,r=301]
 RewriteCond %{HTTP_HOST} ^divd\.club [NC]
 RewriteRule (.*) https://www.divd.club/$1 [r=301,L]
 
+# aftermath.divd.nl
+
+# Serve aftermath from aftermath-divd-nl
+RewriteCond %{HTTP_HOST} ^aftermath\.divd\.nl [NC]
+RewriteCond %{REQUEST_URI} !^/aftermath-divd-nl [NC]
+RewriteRule (.*) aftermath-divd-nl/$1 [L]
+
+# Redirect when I summon a directory without a trailing slash
+RewriteCond %{HTTP_HOST} ^aftermath\.divd\.nl [NC]
+RewriteCond %{REQUEST_URI} ^/aftermath-divd-nl.*[^/]$ [NC]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^aftermath-divd-nl/(.*) /$1/ [L,r=301]
+
 # beta.divd.nl
 
 # Serve beta.divd.nl from beta
